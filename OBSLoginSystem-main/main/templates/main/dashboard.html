@@ -1,0 +1,37 @@
+{% extends 'components/base.html' %}
+
+{% block content %}
+<div class="input-form" style="text-align: center;">
+    <h1>✅ Giriş Başarılı!</h1>
+    <p>OBS Sistemine Hoşgeldiniz, <strong>{{ user.username }}</strong></p>
+    
+    <br>
+    
+    <div style="background-color: #fff3cd; color: #856404; padding: 15px; border-radius: 5px; border: 1px solid #ffeeba; display: inline-block; margin-bottom: 20px;">
+        Oturumun kapanmasına kalan süre: 
+        <br>
+        <span id="timer" style="font-weight: bold; font-size: 24px; color: #d9534f;">60</span> saniye
+    </div>
+
+    <br>
+
+    <a href="{% url 'logout' %}" class="primary-button" style="text-decoration: none; display: inline-block; width: 150px;">Çıkış Yap</a>
+</div>
+
+<script>
+    
+    var timeleft = 60; 
+    
+    var downloadTimer = setInterval(function(){
+      if(timeleft <= 0){
+        clearInterval(downloadTimer);
+        document.getElementById("timer").innerHTML = "Oturum Kapandı!";
+        // Süre bitince otomatik olarak çıkış yap veya sayfayı yenile (ki giriş ekranına atsın)
+        window.location.href = "{% url 'logout' %}";
+      } else {
+        document.getElementById("timer").innerHTML = timeleft;
+      }
+      timeleft -= 1;
+    }, 1000);
+</script>
+{% endblock %}

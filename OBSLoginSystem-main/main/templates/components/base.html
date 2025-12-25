@@ -1,0 +1,18 @@
+{# This is the base HTML for each page. #}
+{# Block title is used for page title. #}
+{# Block head is used for head section. #}
+{# Block content is used for body. #}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" charset="UTF-8"> 
+    <title>{% block title %}OBS Giriş Sistemi{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/styles.css' %}">
+
+    {% block head %} {% endblock %}
+</head>
+<body>
+    {% block content %} {% endblock %}
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends 'components/base.html' %}
+
+{% block title %}Parolamı Unuttum{% endblock %}
+
+{% block content %}
+<div class="input-form">
+    <h1>Parolamı Unuttum</h1>
+    <p>Lütfen doğrulama yönteminizi seçiniz.</p>
+    <div>
+        <a class="primary-button" href="{% url 'forgot_password_email' %}">E-Mail Yoluyla</a>
+        <a class="primary-button" href="{% url 'forgot_password_phone' %}">SMS Yoluyla</a>
+        <a class="back-button" href={% url 'home' %}>Giriş ekranına dön</a>
+    </div>
+</div>
+{% endblock %}

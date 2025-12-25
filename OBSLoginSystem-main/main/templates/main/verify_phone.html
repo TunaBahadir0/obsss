@@ -1,0 +1,29 @@
+{% extends 'components/base.html' %}
+{% load static %}
+
+{% block title %}SMS Doğrulama{% endblock %}
+
+{% block head %}
+<script src="{% static 'main/timer.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="input-form">
+    <h1>SMS Doğrulama</h1>
+    <p>Lütfen telefon numaranıza gönderilen doğrulama kodunu giriniz.</p>
+    <form method="post" action="{% url 'verify_phone' %}">
+        {% csrf_token %}
+        <div class="input-field">
+            <label for="verification">Doğrulama kodu:</label>
+            <input type="text" id="verification" name="verification" required>
+        </div>
+        <div>
+            <button class="primary-button" type="submit">Doğrula</button>
+        </div>
+        <div id="timer" class="timer">05:00</div>
+    </form>
+</div>
+<script>
+    startTimer(new Date().getTime() + 1_000 * 60 * 5, 'timer'); // 5 minutes.
+</script>
+{% endblock %}

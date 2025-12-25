@@ -1,0 +1,30 @@
+{% extends 'components/base.html' %}
+{% block content %}
+<div class="input-form">
+    <h1>OBS Giriş</h1>
+{% if messages %}
+    <div style="background-color: #ffdddd; color: red; padding: 10px; margin-bottom: 10px; border-radius: 5px; text-align: center;">
+        {% for message in messages %}
+            <strong>{{ message }}</strong>
+        {% endfor %}
+    </div>
+{% endif %}
+    <form method="post" action="{% url 'home' %}">
+        {% csrf_token %}
+        <div class="input-field">
+            <label for="username">Kullanıcı Adı:</label>
+            <input type="text" id="username" name="username" autocomplete="username" required>
+        </div>
+        <div class="input-field">
+            <label for="password">Parola:</label>
+            <input type="password" id="password" name="password" autocomplete="password" required>
+        </div>
+        <div>
+            <button class="primary-button" type="submit">Giriş Yap</button>
+        </div>
+        <div>
+            <a class="back-button" href="{% url 'forgot_password' %}">Parolamı Unuttum</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
